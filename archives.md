@@ -4,6 +4,46 @@ This document records the architectural progression of KageMux. From its beginni
 
 ***
 
+### KageMux v1.2.9 (The Cinema Nomenclature & Hardening Update)
+This release expands the Shroud Designation Engine for theatrical features and extended disc releases while completing a full pre-release security and stability hardening pass across the updater, file pipelines, and Windows integration.
+* **Expanded Special & Feature Extraction:** Updated Shroud parsing to capture `OAD` and `ONA` tags alongside `OVA`, and added dedicated `Movie` and `Film` pattern matching (generating `Movie_XX` for numbered entries or `Movie` for standalone features).
+* **Movie Title Redundancy Filter:** Added a formatting guard that omits the redundant `- Movie` segment when the user's custom Show Title already includes `Movie` or `Film`.
+* **Verified Karasu Auto-Updates:** Hardened the Karasu updater to enforce HTTPS-only GitHub download domains and redirects over TLS 1.2+, verify file completeness, Windows executable headers, and SHA-256 digests before swapping binaries, and confine swaps strictly to the application folder. If KageMux is installed in a read-only folder or a release digest is unavailable, the updater safely opens the official GitHub release page instead.
+* **Non-Destructive Output & Collision Protection:** Protected original source MKV files and batch outputs from silent overwrites. When bypassing the `KageMuxed` folder produces the same filename as the source, KageMux appends `_kagemux` before `.mkv` (and `_1`, `_2`, etc. for any duplicate output names), preserves 8-character hex filenames from stripping down to an empty stem, and requires non-empty output verification before finalizing files.
+* **Isolated Temporary Workspaces & Safer Path Handling:** Moved ShadowForge, Phantom Reconstruct, TimeWeaver, and Nexus Assembler temporary files into unique hidden workspaces that always clean up on exit or failure and are skipped during recursive scans. Resolved all queued input paths to absolute paths and hardened FFmpeg auto-detection to ignore the current working directory.
+* **Resilient Config & Windows Context Menu:** Upgraded configuration saving to atomic writes with an automatic fallback to `%APPDATA%\KageMux` when running from a read-only folder like `Program Files`. Hardened Windows Context Menu registration to cleanly handle errors and stale keys, and aligned the compiled executable output directly to `KageMux.exe` so shortcuts and context-menu entries stay valid across updates.
+
+### KageMux v1.2.7 (The CRC32 Amputation Protocol)
+This release eliminated duplicate checksum suffixes when reprocessing previously tagged media files.
+* **Pre-Flight Legacy Hash Stripping:** Added a pre-flight sanitization pass that detects and removes trailing 8-character hex CRC32 tags from source filenames before episode parsing, standalone CRC appending, or Shroud renaming.
+
+### KageMux v1.2.6 (The Tiered Omni-Linguist Update)
+This scoring overhaul replaced flat subtitle weights with a two-tier evaluation hierarchy and deeper codec metadata inspection.
+* **Two-Tier Subtitle Scoring Matrix:** Rebuilt the Omni-Linguist Subtitle Matrix with Tier 1 Format Architecture scores (`ASS`/`SSA`/SubStation = 3,000, `SRT`/SubRip/Text = 2,000, bitmap/other = 1,000) combined with Tier 2 Source Designation weights (Fansub = +500, Streaming = +200, neutral fallback = +150, BD/`PGS` = +100).
+* **Deep Codec Metadata Inspection:** Expanded subtitle track detection to read both primary codec names and internal container codec identifiers so SubStation Alpha and SubRip variants are classified accurately during scoring and Phantom Reconstruct extraction.
+
+### KageMux v1.2.4 (The Reverse Telemetry & Year Guard Patch)
+This regex hardening pass resolved episode misidentification on titles containing leading digits or modern release years.
+* **Right-to-Left Loose Episode Matching:** Replaced forward single-match fallback parsing with reverse token scanning (`1`-`4` digits), ensuring trailing episode numbers take precedence over leading numbers in show titles.
+* **Release Year Exclusion:** Expanded the numeric exclusion filter to ignore `2023`, `2024`, `2025`, `2026`, and `2027` alongside resolution and codec integers (`1080`, `720`, `480`, `2160`, `264`, `265`).
+* **ShadowSight UI Text Fix:** Corrected a stray double ampersand in the ShadowSight Intercept checkbox label.
+
+### KageMux v1.2.3 (The ShadowSight Audio Matrix Update)
+This update expanded ShadowSight Intercept from subtitle-only selection into full pre-flight audio and subtitle telemetry control.
+* **Manual Audio Language Mapping:** Expanded the ShadowSight Intercept modal with per-track audio language selectors (12 ISO 639-2 options) for standard ShadowForge runs, overriding incorrect source audio metadata before the scoring engine evaluates tracks.
+* **1 MB Updater Buffering:** Increased the background update downloader buffer size from 16 KB to 1 MB for faster release transfers.
+* **Themed Context Menus:** Applied palette-matched menu styling across the entire application so right-click and dropdown menus match ShadowForge Dark and Obsidian Ronin themes.
+
+### KageMux v1.2.2 (The Content-Aware Nexus Update)
+This upgrade gave the Nexus Assembler direct content inspection to classify external subtitle files accurately even when folder names are generic.
+* **Subtitle Content & Header Parsing:** Added `.ass`/`.ssa` header tag inspection and dialogue sampling (detecting Hangul, Japanese Kana, Chinese Hanzi, Cyrillic, and common English words) after stripping inline style overrides.
+* **Expanded Language & Scope Guards:** Broadened folder and filename tag matching across 10 languages (`eng`, `jpn`, `chi`, `kor`, `spa`, `fre`, `ger`, `rus`, `por`, `ita`), excluded the target root folder and `KageMuxed` output folder from parent-folder language matching, and defaulted remaining unidentified assets to English.
+
+### KageMux v1.2.1 (The Shroud Media Matrix & Rate-Limit Update)
+This release decoupled source media type from video resolution in the Shroud UI and hardened the updater against GitHub API throttling.
+* **Decoupled Media Type & Resolution Selectors:** Split the Shroud resolution dropdown into separate `Type` (`TV / Web`, `Blu-ray`, `DVD`, `SR DVD`) and `Res` (`1080p`, `810p`, `720p`, `576p`, `540p`, `480p`) controls, dynamically formatting `BD_`, `DVD_`, and `SR_` prefixes.
+* **GitHub API 403 Rate-Limit Handling:** Added HTTP 403 rate-limit detection (60 unauthenticated requests/hr) to the update checker, showing an informational notice on manual checks and logging a quiet warning on startup checks.
+
 ### KageMux v1.2.0 (The Nexus Assembler Update)
 This major architectural deployment transitions the application from a strict subtractive container optimizer into a universal media assembly workspace.
 * **The Nexus Assembler Module:** Integrated a universal multi-track multiplexing engine directly into the graphical interface. The system executes an agnostic recursive scan to locate base video files and seamlessly absorbs identically named external audio streams, subtitle scripts, and global fonts into a unified master container.
