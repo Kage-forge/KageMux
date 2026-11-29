@@ -1,6 +1,6 @@
 # ⚡ KageMux: The Advanced Matroska Optimization Workspace
 
-[![Version](https://img.shields.io/badge/Version-v1.2.0-blue.svg)](#) 
+[![Version](https://img.shields.io/badge/Version-v1.2.9-blue.svg)](#) 
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey.svg)](#)
 
 KageMux operates as an autonomous, zero-cost media optimization workspace engineered specifically for video encoders and media archivists. 
@@ -13,14 +13,14 @@ The application serves as an intelligent processing bridge, perfectly aligning r
 
 ## 🚀 Key Features
 
-* **🌌 The Nexus Assembler Module:** A universal multi-track multiplexing hub. The engine executes an agnostic recursive scan to locate base video files and seamlessly absorb identically named external audio streams, subtitle payloads, and master font directories. It employs dynamic language inference to automatically map proper ISO 639-2 tags to external assets based on folder nomenclature.
-* **🛡️ Omni-Linguist Subtitle Matrix:** Mathematically evaluates all duplicate SDH and Signs & Songs tracks. The engine routes all isolated subsets through a rigorous 1,000-point codec hierarchy to ensure premium formats (`.ass`, `.srt`) permanently override weaker retail streams (`.pgs`).
-* **🏷️ Shroud Designation Engine:** An autonomous batch renaming matrix. Safely steps over fused season integers (S01, S2) to securely isolate embedded metadata (OP, ED, OVA) without fracturing episode sequences. Outputs perfectly standardized formats: `(Hi10)_Title_-_EP_(Res)_(Group)_(CRC).mkv`. The engine strictly prohibits illegal cloud-routing characters (`< > : " / \ | ? * , & + [ ]`).
-* **🔄 The Karasu Protocol (Autonomous Updates):** Driven by a headless background executable, the workspace securely queries the GitHub API to execute zero-friction binary swaps. To permanently eliminate Windows Shell drift, the courier dynamically consumes versioned binaries and exclusively outputs the updated engine as `KageMux.exe`.
-* **🖥️ Native OS Integration:** Embed the optimizer directly into your Windows shell environment. Activating the system integration parameter within the Armory writes a localized registry key, allowing you to right-click any local directory and instantly queue the target path into the engine.
-* **🔊 Intelligent Audio Routing:** Scans container telemetry to isolate and retain the highest-fidelity streams. Prioritizes lossless formats (FLAC, Opus) over standard Dolby arrays, routing the default flag to your preferred global language with automated fallback protocols.
-* **👁️ ShadowSight Intercept:** An interactive pre-flight UI that pauses background processing, allowing operators to manually designate specific subtitle translations across entire batches.
-* **🛠️ Phantom Reconstruct:** A fail-safe FFmpeg extraction pipeline designed to forcefully rip naked streams from corrupted MKV containers and assemble them into healthy, structurally sound files.
+* **🌌 The Nexus Assembler Module:** A universal multi-track multiplexing hub. The engine executes an agnostic recursive scan to locate base video files and seamlessly absorb identically named external audio streams, subtitle payloads, and master `Fonts` directories. It automatically maps ISO 639-2 language tags across 10 languages by inspecting `.ass`/`.ssa` headers, sampling dialogue text, and reading subfolder or filename tags.
+* **🛡️ Omni-Linguist Subtitle Matrix:** Evaluates all English and untagged subtitle tracks (including SDH and Signs & Songs) using a two-tier scoring system. Tier 1 scores format architecture (`ASS`/`SSA` = 3,000, `SRT`/text = 2,000, bitmap/`PGS` = 1,000) and Tier 2 scores source designation (Fansub = +500, Streaming = +200, neutral fallback = +150, BD/`PGS` = +100), ensuring typeset fansub scripts override retail streams.
+* **🏷️ Shroud Designation Engine:** An autonomous batch renaming matrix. Strips trailing legacy CRC32 hashes before parsing, steps over fused season integers (`S01`, `S2`), scans loose episode numbers right-to-left while skipping release years (`2023`-`2027`), and isolates embedded tags (`OP`, `ED`, `OVA`, `OAD`, `ONA`, `Special`, `Movie`, `Film`, `Trailer`). Pairs decoupled Media Type (`TV / Web`, `Blu-ray`, `DVD`, `SR DVD`) and resolution (`1080p`, `810p`, `720p`, `576p`, `540p`, `480p`) to output `(Hi10)_Title_-_EP_(Res)_(Group)_(CRC).mkv` (omitting `_-_Movie` if the custom title already includes `Movie` or `Film`), while strictly banning cloud-unsafe characters (`< > : " / \ | ? * , & + [ ]`).
+* **🔄 The Karasu Protocol (Autonomous Updates):** Driven by a headless background executable (`karasu.exe`), KageMux checks the GitHub Releases API with built-in 403 rate-limit protection, downloads updates with 1 MB buffering, and hands off a 5-step atomic swap that deletes the `.old` binary and outputs `KageMux.exe` so Windows shortcuts never break.
+* **🖥️ Native OS Integration:** Embed the optimizer directly into your Windows shell environment. Activating System Integration within The Armory writes a localized registry key, allowing you to right-click any local directory and instantly queue the target path into the engine.
+* **🔊 Intelligent Audio Routing:** Scans container telemetry to isolate and retain the highest-fidelity streams per language. Prioritizes lossless/high-res formats (FLAC, Opus) over Dolby and AAC arrays, routing the default flag to your preferred global language with automated fallback protocols.
+* **👁️ ShadowSight Intercept:** An interactive pre-flight modal that pauses batch processing after inspecting the first MKV, allowing operators to manually remap audio language tags across 12 languages and force a specific default subtitle track with a +500,000 scoring override.
+* **🛠️ Phantom Reconstruct:** A fail-safe FFmpeg extraction pipeline designed to forcefully rip raw streams from corrupted MKV containers and assemble them into healthy, structurally sound files.
 * **⏱️ TimeWeaver:** A dedicated VFR synchronization utility that extracts native timecodes from original media and seamlessly weaves them into newly encoded video outputs.
 
 ***
