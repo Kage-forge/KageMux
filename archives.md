@@ -4,6 +4,12 @@ This document records the architectural progression of KageMux. From its beginni
 
 ***
 
+### KageMux v1.2.10 (The Sever Forge & Standalone Episode Patch)
+This update resolves an episode parsing gap on standalone `E##` filenames, introduces the Sever Forge emergency stop control across all four processing pipelines, and eliminates GitHub API update rate-limit errors.
+* **Sever Forge (Emergency Stop):** Replaced the locked primary action button with a crimson `Sever Forge` button whenever ShadowForge, Phantom Reconstruct, TimeWeaver, or Nexus Assembler is running. Clicking it immediately terminates active MKVToolNix and FFmpeg subprocesses, cancels in-progress CRC32 hashing, blocks partial files from being written, purges hidden temporary workspaces, and outputs a clearly marked aborted batch report. Closing the window during a run also triggers clean subprocess termination so no background encoders are left orphaned.
+* **Standalone Episode Tag Recognition:** Expanded Shroud episode extraction to recognize standalone `E##` tags (such as `Fmc E01` or `Fmc E02_kagemux`), dotted/hyphenated `Ep` and `Episode` labels, and spaced season tags (`S01 E01`, `S00 E01`), eliminating accidental `00` fallbacks while continuing to ignore hex CRC tags and resolution numbers.
+* **Zero-Quota Update Checks & Rate-Limit Fallback:** Upgraded the GitHub updater to send conditional `ETag` checks (zero API quota on unchanged releases), apply a 1-hour cooldown to startup auto-checks while keeping manual checks immediate, and automatically fall back to the GitHub Releases web redirect whenever the GitHub API rate limit is reached on shared or VPN networks.
+
 ### KageMux v1.2.9 (The Cinema Nomenclature & Hardening Update)
 This release expands the Shroud Designation Engine for theatrical features and extended disc releases while completing a full pre-release security and stability hardening pass across the updater, file pipelines, and Windows integration.
 * **Expanded Special & Feature Extraction:** Updated Shroud parsing to capture `OAD` and `ONA` tags alongside `OVA`, and added dedicated `Movie` and `Film` pattern matching (generating `Movie_XX` for numbered entries or `Movie` for standalone features).
