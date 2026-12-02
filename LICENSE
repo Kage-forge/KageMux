@@ -1,0 +1,43 @@
+KageMux Proprietary Freeware License
+
+Copyright (c) 2026 Kage-forge. All rights reserved.
+
+This license governs your use of the compiled Windows software binaries
+distributed as KageMux, including KageMux.exe, karasu.exe, and accompanying
+documentation (collectively, the "Software").
+
+1. Grant of License
+Kage-forge grants you a free, non-exclusive, revocable license to download,
+install, and run the compiled Windows executables for both personal and
+professional media encoding and archiving operations. You may also share
+unmodified official release archives of the Software at no cost, provided
+this license notice remains intact.
+
+2. Proprietary Rights and Restrictions
+The Software and its underlying source code remain the exclusive proprietary
+property of Kage-forge. No open-source license or source code rights are
+granted under this agreement. You may not:
+- Reverse engineer, decompile, disassemble, or attempt to extract the source
+  code of the Software, except where explicitly permitted by applicable law.
+- Modify, patch, or create derivative works from the compiled binaries.
+- Repackage, bundle, sell, rent, or redistribute the Software for commercial
+  gain or unauthorized commercial distribution.
+- Remove, alter, or obscure any copyright, trademark, or proprietary notices
+  included with the Software.
+
+3. Third-Party Utilities
+KageMux invokes external third-party utilities such as MKVToolNix and FFmpeg
+installed separately on your system. Those tools are independent software
+governed by their own respective licenses and are not bundled with KageMux.
+
+4. Disclaimer of Warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+5. Limitation of Liability
+IN NO EVENT SHALL KAGE-FORGE OR ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING
+LOSS OF DATA, MEDIA FILES, OR BUSINESS INTERRUPTION) ARISING OUT OF THE USE
+OR INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGE.
