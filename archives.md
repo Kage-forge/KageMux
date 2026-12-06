@@ -4,6 +4,12 @@ This document records the architectural progression of KageMux. From its beginni
 
 ***
 
+### KageMux v1.2.11 (The Cover Art Preservation Patch)
+This update adds optional embedded cover art preservation across MKV optimization and repair workflows while keeping existing subtitle font retention and non-destructive defaults unchanged.
+* **Keep Embedded Cover Art Toggle:** Added a persistent `Keep Embedded Cover Art` option (off by default) in the main routing panel so users can keep embedded posters and cover images (such as `cover.png`) inside processed MKV files instead of stripping them.
+* **ShadowForge Attachment Preservation:** Updated the ShadowForge pipeline to retain all valid embedded attachments (both subtitle fonts and cover art images) whenever `Keep Embedded Cover Art` is checked, while keeping its default behavior of preserving subtitle fonts and stripping embedded images when unchecked.
+* **Safe Phantom Reconstruct Cover Recovery:** Upgraded Phantom Reconstruct to extract embedded `image/*` cover attachments with `mkvextract` into the isolated hidden temporary workspace and reattach them cleanly during MKVMerge container rebuilds. Attachment IDs, filenames, and MIME types are validated and sanitized before reattachment, failed or missing cover extractions log a warning and continue safely without breaking the batch, and **Sever Forge** cancels active cover extraction cleanly on demand.
+
 ### KageMux v1.2.10 (The Sever Forge & Standalone Episode Patch)
 This update resolves an episode parsing gap on standalone `E##` filenames, introduces the Sever Forge emergency stop control across all four processing pipelines, and eliminates GitHub API update rate-limit errors.
 * **Sever Forge (Emergency Stop):** Replaced the locked primary action button with a crimson `Sever Forge` button whenever ShadowForge, Phantom Reconstruct, TimeWeaver, or Nexus Assembler is running. Clicking it immediately terminates active MKVToolNix and FFmpeg subprocesses, cancels in-progress CRC32 hashing, blocks partial files from being written, purges hidden temporary workspaces, and outputs a clearly marked aborted batch report. Closing the window during a run also triggers clean subprocess termination so no background encoders are left orphaned.

@@ -1,13 +1,13 @@
 # Security Policy and Technical Architecture
 
-KageMux is distributed as a closed-source, standalone Windows binary pair (`KageMux.exe` and `karasu.exe`). This document describes the verified security boundaries, integrity controls, and vulnerability reporting process for KageMux `v1.2.10`.
+KageMux is distributed as a closed-source, standalone Windows binary pair (`KageMux.exe` and `karasu.exe`). This document describes the verified security boundaries, integrity controls, and vulnerability reporting process for KageMux `v1.2.11`.
 
 ## Supported Versions
 
 | Version | Supported |
 | :--- | :--- |
-| `v1.2.10` | Yes |
-| `< 1.2.10` | No |
+| `v1.2.11` | Yes |
+| `< 1.2.11` | No |
 
 ## Core Security Guarantees
 
@@ -32,6 +32,7 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
    - Source MKV files are never modified or overwritten in place.
    - Working files are written inside unique hidden temporary directories (`.kagemux_tmp_*`) that are skipped during recursive scans and cleaned up automatically on completion, error, or abort.
    - Outputs must pass non-empty file verification before being moved to their final destination. If bypassing the `KageMuxed` output folder would match a source or existing filename, KageMux automatically appends `_kagemux` and numeric suffixes (`_1`, `_2`, etc.) to prevent silent overwrites.
+   - When **Keep Embedded Cover Art** is enabled during Phantom Reconstruct, image attachments are filtered to non-negative integer IDs and `image/*` MIME types, extracted via `mkvextract.exe` into the isolated temporary workspace under fixed internal filenames rather than untrusted metadata names, and reattached only after stripping control characters, path separators, invalid Windows filename characters, and leading CLI flag prefixes from attachment names and validating MIME types. Any failed or empty cover extraction logs a warning and continues container repair safely without failing the batch, and **Sever Forge** cancels active extraction cleanly.
 
 5. **Zero Usage Tracking and Scoped Local State:**
    - KageMux collects zero usage data, analytics, crash telemetry, or media library metadata.
@@ -43,18 +44,18 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
 
 Before running a downloaded release, verify its SHA-256 hash in PowerShell against the official checksums listed on the [GitHub Releases](https://github.com/Kage-forge/KageMux/releases) page.
 
-### Official `v1.2.10` Checksums
+### Official `v1.2.11` Checksums
 
 | File | Size | SHA-256 |
 | :--- | :--- | :--- |
-| `KageMux_v1.2.10.zip` | 39.94 MB | `B8B28129ED0744F4007F6974BCA971F82009B813A9652C6EA0B0852792154777` |
-| `KageMux.exe` | 33.52 MB | `B1C4F190D1F3EDAFCAFBD0455109FC500E27CB38DBD8A0DCBB297BAE8E3AD57C` |
+| `KageMux_v1.2.11.zip` | 39.99 MB | `4F117929FEE1B06F4E827B7F01A32E26D5DA059F2D83027089C22BC13B823BE8` |
+| `KageMux.exe` | 33.64 MB | `0308A98E20E02086A44C1757CC67377269B61AB448499C75660E342C6193D785` |
 | `karasu.exe` | 7.00 MB | `723384A520E471A66623A7398688A9A4E193B024E0CAB06DAB8568175765C8C9` |
 
 ### PowerShell Verification Commands
 
 ```powershell
-Get-FileHash .\KageMux_v1.2.10.zip -Algorithm SHA256
+Get-FileHash .\KageMux_v1.2.11.zip -Algorithm SHA256
 Get-FileHash .\KageMux.exe -Algorithm SHA256
 Get-FileHash .\karasu.exe -Algorithm SHA256
 ```

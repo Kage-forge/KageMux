@@ -1,6 +1,6 @@
 # ⚡ KageMux
 
-[![Version](https://img.shields.io/badge/Version-v1.2.10-blue.svg)](https://github.com/Kage-forge/KageMux/releases/latest)
+[![Version](https://img.shields.io/badge/Version-v1.2.11-blue.svg)](https://github.com/Kage-forge/KageMux/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](#how-to-install-windows)
 [![Python](https://img.shields.io/badge/Built_With-Python-3776AB.svg)](#)
 [![PyQt6](https://img.shields.io/badge/UI-PyQt6-41CD52.svg)](#)
@@ -22,6 +22,7 @@ It prepares MKV folders for media servers like Plex and Jellyfin or encoding too
 * **👁️ ShadowSight Intercept (Pre-Run Review Window):** Pauses after scanning the first MKV so you can fix wrong audio language tags across 12 languages. Lets you lock a specific subtitle track as default before the batch runs.
 * **🌌 Nexus Assembler (Multi-Track Folder Merger):** Scans a folder to merge matching external audio tracks, subtitles, and `Fonts` folders into base MKVs. Detects subtitle languages across 10 languages from subtitle headers, dialogue lines, folder names, and filenames.
 * **🛠️ Phantom Reconstruct (Corrupted MKV Repair):** Extracts raw video, audio, and subtitle streams with FFmpeg and rebuilds damaged MKVs into healthy files.
+* **🖼️ Keep Embedded Cover Art (Optional Poster Retention):** Keeps embedded posters and cover images inside your MKV files during optimization and repair. Leave it off to remove cover images while keeping subtitle fonts in ShadowForge.
 * **⏱️ TimeWeaver (Variable Frame Rate Sync):** Extracts original VFR timestamps from source MKVs and applies them to newly encoded videos to fix lip-sync.
 * **🔄 The Karasu Protocol (Verified Background Updates):** Checks GitHub Releases cleanly and verifies each update with a SHA-256 fingerprint before installing. Swaps `KageMux.exe` cleanly in place so your Windows shortcuts never break.
 * **⚙️ The Armory (Tool Setup and Right-Click Menu):** Finds MKVToolNix and FFmpeg automatically or lets you select them manually. Adds an optional Windows folder right-click shortcut without administrator permission.
@@ -46,7 +47,7 @@ KageMux runs on top of two free Windows utilities. Install them before using Kag
 ## How to Install (Windows)
 
 1. Open the [Releases](https://github.com/Kage-forge/KageMux/releases) page.
-2. Download **KageMux_v1.2.10.zip** (`39.94 MB`).
+2. Download **KageMux_v1.2.11.zip**.
 3. Extract `KageMux.exe` and `karasu.exe` into the same folder on your drive.
 4. Keep both files together so verified updates work smoothly.
 5. Double-click `KageMux.exe` to start KageMux.
