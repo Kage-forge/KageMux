@@ -4,6 +4,12 @@ This document records the architectural progression of KageMux. From its beginni
 
 ***
 
+### KageMux v1.2.12 (The Subfolder Scope & Phantom Font Patch)
+This update makes folder scanning safer by default, enables automatic subtitle font recovery during Phantom Reconstruct repairs, and strengthens path and link containment across all processing pipelines.
+* **Include Subfolders Toggle (Safer Default Scans):** Added a persistent `Include Subfolders` checkbox (off by default) in the main routing panel so processing a folder only scans top-level MKV files and leaves nested `Extras` or `OP+ED` subfolders untouched unless turned on. When a top-level scan finds no MKV files while nested MKV files exist, KageMux logs a clear reminder to enable `Include Subfolders`.
+* **Always-On Phantom Reconstruct Font Recovery:** Upgraded Phantom Reconstruct to automatically extract and reattach valid embedded subtitle fonts (`.ttf`, `.otf`, `.ttc`, `.woff`, `.woff2`) into its isolated hidden temporary workspace alongside optional cover art when `Keep Embedded Cover Art` is checked. All recovered attachments pass ID, filename, and MIME sanitization, failed extractions log a warning without stopping the batch, and **Sever Forge** cancels active extraction cleanly.
+* **Symlink, Junction & Local Tool-Path Hardening:** Enforced strict symlink and Windows junction containment across folder scans (ShadowForge, Phantom Reconstruct, TimeWeaver, and Nexus Assembler) and output folder writes (`KageMuxed` and `Nexus_Assembled`). Hardened dependency validation to allow local absolute `.exe` paths only (blocking network UNC paths and control characters) and safely coerce missing or explicit `null` configuration values on startup.
+
 ### KageMux v1.2.11 (The Cover Art Preservation Patch)
 This update adds optional embedded cover art preservation across MKV optimization and repair workflows while keeping existing subtitle font retention and non-destructive defaults unchanged.
 * **Keep Embedded Cover Art Toggle:** Added a persistent `Keep Embedded Cover Art` option (off by default) in the main routing panel so users can keep embedded posters and cover images (such as `cover.png`) inside processed MKV files instead of stripping them.

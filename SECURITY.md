@@ -1,13 +1,13 @@
 # Security Policy and Technical Architecture
 
-KageMux is distributed as a closed-source, standalone Windows binary pair (`KageMux.exe` and `karasu.exe`). This document describes the verified security boundaries, integrity controls, and vulnerability reporting process for KageMux `v1.2.11`.
+KageMux is distributed as a closed-source, standalone Windows binary pair (`KageMux.exe` and `karasu.exe`). This document describes the verified security boundaries, integrity controls, and vulnerability reporting process for KageMux `v1.2.12`.
 
 ## Supported Versions
 
 | Version | Supported |
 | :--- | :--- |
-| `v1.2.11` | Yes |
-| `< 1.2.11` | No |
+| `v1.2.12` | Yes |
+| `< 1.2.12` | No |
 
 ## Core Security Guarantees
 
@@ -25,14 +25,15 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
 
 3. **Subprocess Safety and Emergency Termination (Sever Forge):**
    - External tools (`mkvmerge.exe`, `mkvextract.exe`, `ffmpeg.exe`, and `karasu.exe`) are always executed via explicit argument lists (`shell=False`) with `stdin` detached (`DEVNULL`) and `CREATE_NO_WINDOW` set.
-   - Dependency lookup validates `.exe` paths, excludes the current working directory (`.`) when scanning the system `PATH` for `ffmpeg.exe`, and keeps processing actions disabled until valid tools are configured.
+   - Dependency lookup validates local-only absolute `.exe` paths, rejects network UNC paths (`\\` or `//`) and control characters, coerces missing or explicit `null` configuration values safely to empty strings, excludes the current working directory (`.`) when scanning the system `PATH` for `ffmpeg.exe`, and keeps processing actions disabled until valid local tools are configured.
    - Triggering **Sever Forge** (or closing the window during a batch) signals thread-safe cancellation, terminates active MKVToolNix or FFmpeg subprocesses, stops in-progress CRC32 hashing, prevents partial outputs from being committed, and deletes temporary workspaces.
 
 4. **Non-Destructive Output Protection and Isolated Workspaces:**
    - Source MKV files are never modified or overwritten in place.
    - Working files are written inside unique hidden temporary directories (`.kagemux_tmp_*`) that are skipped during recursive scans and cleaned up automatically on completion, error, or abort.
    - Outputs must pass non-empty file verification before being moved to their final destination. If bypassing the `KageMuxed` output folder would match a source or existing filename, KageMux automatically appends `_kagemux` and numeric suffixes (`_1`, `_2`, etc.) to prevent silent overwrites.
-   - When **Keep Embedded Cover Art** is enabled during Phantom Reconstruct, image attachments are filtered to non-negative integer IDs and `image/*` MIME types, extracted via `mkvextract.exe` into the isolated temporary workspace under fixed internal filenames rather than untrusted metadata names, and reattached only after stripping control characters, path separators, invalid Windows filename characters, and leading CLI flag prefixes from attachment names and validating MIME types. Any failed or empty cover extraction logs a warning and continues container repair safely without failing the batch, and **Sever Forge** cancels active extraction cleanly.
+   - Folder scans (including optional **Include Subfolders** traversal, nested MKV detection, TimeWeaver, and Nexus Assembler) enforce strict symlink and Windows junction containment. Traversal never follows links, skips symlinks and Windows junctions on both subdirectories and files, requires resolved targets to remain strictly inside the selected root folder, and refuses to create or write outputs through symlink or junction output directories (`KageMuxed` or `Nexus_Assembled`).
+   - During Phantom Reconstruct, embedded subtitle font attachments are always recovered and embedded `image/*` cover art attachments are recovered when **Keep Embedded Cover Art** is enabled. All recoverable attachments are filtered to non-negative integer IDs and recognized font or image MIME types/extensions, extracted via `mkvextract.exe` into the isolated temporary workspace under fixed internal filenames rather than untrusted metadata names, and reattached only after stripping control characters, path separators, invalid Windows filename characters, and leading CLI flag prefixes from attachment names and validating MIME types. Any failed or empty attachment extraction logs a warning and continues container repair safely without failing the batch, and **Sever Forge** cancels active extraction cleanly.
 
 5. **Zero Usage Tracking and Scoped Local State:**
    - KageMux collects zero usage data, analytics, crash telemetry, or media library metadata.
@@ -44,18 +45,18 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
 
 Before running a downloaded release, verify its SHA-256 hash in PowerShell against the official checksums listed on the [GitHub Releases](https://github.com/Kage-forge/KageMux/releases) page.
 
-### Official `v1.2.11` Checksums
+### Official `v1.2.12` Checksums
 
 | File | Size | SHA-256 |
 | :--- | :--- | :--- |
-| `KageMux_v1.2.11.zip` | 39.99 MB | `4F117929FEE1B06F4E827B7F01A32E26D5DA059F2D83027089C22BC13B823BE8` |
-| `KageMux.exe` | 33.64 MB | `0308A98E20E02086A44C1757CC67377269B61AB448499C75660E342C6193D785` |
+| `KageMux_v1.2.12.zip` | `<FILL_ZIP_SIZE_MB>` | `<FILL_ZIP_SHA256>` |
+| `KageMux.exe` | `<FILL_EXE_SIZE_MB>` | `<FILL_EXE_SHA256>` |
 | `karasu.exe` | 7.00 MB | `723384A520E471A66623A7398688A9A4E193B024E0CAB06DAB8568175765C8C9` |
 
 ### PowerShell Verification Commands
 
 ```powershell
-Get-FileHash .\KageMux_v1.2.11.zip -Algorithm SHA256
+Get-FileHash .\KageMux_v1.2.12.zip -Algorithm SHA256
 Get-FileHash .\KageMux.exe -Algorithm SHA256
 Get-FileHash .\karasu.exe -Algorithm SHA256
 ```
