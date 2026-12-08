@@ -49,8 +49,8 @@ Before running a downloaded release, verify its SHA-256 hash in PowerShell again
 
 | File | Size | SHA-256 |
 | :--- | :--- | :--- |
-| `KageMux_v1.2.12.zip` | `<FILL_ZIP_SIZE_MB>` | `<FILL_ZIP_SHA256>` |
-| `KageMux.exe` | `<FILL_EXE_SIZE_MB>` | `<FILL_EXE_SHA256>` |
+| `KageMux_v1.2.12.zip` | 40.05 MB | `007B52851C100DE2D4980ABA9467DF3A1FEA739734FFF1905A49D40A41B65069` |
+| `KageMux.exe` | 33.72 MB | `DF18B1D553B09EAB8CC50392304311A8E22EC3F599BB1CDB71B504A480AD4FCA` |
 | `karasu.exe` | 7.00 MB | `723384A520E471A66623A7398688A9A4E193B024E0CAB06DAB8568175765C8C9` |
 
 ### PowerShell Verification Commands
