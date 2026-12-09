@@ -1,13 +1,13 @@
 # Security Policy and Technical Architecture
 
-KageMux is distributed as a closed-source, standalone Windows binary pair (`KageMux.exe` and `karasu.exe`). This document describes the verified security boundaries, integrity controls, and vulnerability reporting process for KageMux `v1.3.0`.
+KageMux is distributed as a closed-source, standalone Windows binary pair (`KageMux.exe` and `karasu.exe`). This document describes the verified security boundaries, integrity controls, and vulnerability reporting process for KageMux `v1.3.1`.
 
 ## Supported Versions
 
 | Version | Supported |
 | :--- | :--- |
-| `v1.3.0` | Yes |
-| `< 1.3.0` | No |
+| `v1.3.1` | Yes |
+| `< 1.3.1` | No |
 
 ## Core Security Guarantees
 
@@ -25,8 +25,9 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
 
 3. **Subprocess Safety and Emergency Termination (Sever Forge):**
    - External tools (`mkvmerge.exe`, `mkvextract.exe`, `ffmpeg.exe`, and `karasu.exe`) are always executed via explicit argument lists (`shell=False`) with `stdin` detached (`DEVNULL`) and `CREATE_NO_WINDOW` set.
-   - Track IDs parsed from container metadata are strictly validated as non-negative integers (rejecting booleans, negative values, and non-integer inputs) before tool execution.
-   - Dependency lookup validates local-only absolute `.exe` paths, rejects network UNC paths (`\\` or `//`) and control characters, coerces missing or explicit `null` configuration values safely to empty strings, excludes the current working directory (`.`) when scanning the system `PATH` for `ffmpeg.exe`, and keeps processing actions disabled until valid local tools are configured.
+   - Track IDs parsed from container metadata (including the ShadowSight Pre-Flight telemetry scan) are strictly validated as non-negative integers (rejecting booleans, negative values, and non-integer inputs) before tool execution or dialog rendering. The Pre-Flight `mkvmerge.exe -J` telemetry scan enforces a 30-second timeout and safe UTF-8 decoding with replacement (`errors="replace"`).
+   - Dependency lookup and Armory **Auto-Detect** perform pure in-memory local Windows drive-letter and NTFS Alternate Data Stream (`:`) checks before any disk or network call, rejecting mixed-slash UNC paths (`\\`, `//`, `\/`, `/\`), Windows device prefixes, relative paths, and control characters. During `PATH` and standard Windows install-folder discovery, symlink targets are inspected to block remote UNC paths, device prefixes, and current-working-directory escapes while preserving valid local WinGet links. Missing or explicit `null` configuration values coerce safely to empty strings, **Auto-Detect** only populates missing or invalid fields without overwriting valid paths, and processing actions stay disabled until valid local tools are configured.
+   - Guided Armory dependency onboarding executes zero subprocesses: **Get MKVToolNix** and **Get FFmpeg** enforce an HTTPS host allowlist (`mkvtoolnix.download` and `www.gyan.dev`) before opening the user's browser, and **Copy WinGet Command** only copies static commands to the clipboard without running them.
    - Triggering **Sever Forge** (or closing the window during a batch) signals thread-safe cancellation, terminates active MKVToolNix or FFmpeg subprocesses, stops in-progress CRC32 hashing, prevents partial outputs from being committed, and deletes temporary workspaces.
 
 4. **Non-Destructive Output Protection and Isolated Workspaces:**
@@ -40,26 +41,26 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
 
 5. **Zero Usage Tracking and Scoped Local State:**
    - KageMux collects zero usage data, analytics, crash telemetry, or media library metadata.
-   - Outbound network traffic is limited to GitHub Release update checks/downloads and explicit user clicks on the Ko-fi support link or GitHub Releases link.
-   - Configuration files (`kagemux_config.json`) enforce bounded validation before use: files over 256 KB are skipped, language lists are capped at 128 scanned entries and normalized to recognized ISO 639-2 codes, boolean flags are strictly checked, and malformed or null tool paths are coerced safely to empty strings. Settings save atomically via temporary file replacement with disk sync and fall back to `%APPDATA%\KageMux` when the app runs from a read-only folder such as `Program Files`.
+   - Outbound network traffic is limited to GitHub Release update checks/downloads and explicit user clicks on the Ko-fi support link, GitHub Releases link, or allowlisted Armory download links (`mkvtoolnix.download` and `www.gyan.dev`).
+   - Configuration files (`kagemux_config.json`) enforce bounded validation before use: files over 256 KB are skipped, language lists are capped at 128 scanned entries and normalized to recognized ISO 639-2 codes, boolean flags (including `enable_shadowsight`) are strictly checked, and malformed or null tool paths are coerced safely to empty strings. Settings save atomically via temporary file replacement with disk sync and fall back to `%APPDATA%\KageMux` when the app runs from a read-only folder such as `Program Files`.
    - Optional Windows Context Menu integration writes only to the current-user registry hive (`HKEY_CURRENT_USER\Software\Classes\Directory\shell\KageMux`), requires no administrator privileges, and removes its entries when disabled.
 
 ## Verifying Release Integrity
 
 Before running a downloaded release, verify its SHA-256 hash in PowerShell against the official checksums listed on the [GitHub Releases](https://github.com/Kage-forge/KageMux/releases) page.
 
-### Official `v1.3.0` Checksums
+### Official `v1.3.1` Checksums
 
 | File | Size | SHA-256 |
 | :--- | :--- | :--- |
-| `KageMux_v1.3.0.zip` | 40.09 MB | `C3055FA721C2E0D130D00833BE81C1F85EF2FF42A9575518FB8E44515B62A670` |
-| `KageMux.exe` | 33.79 MB | `E4B36ED517C58314EC0F86974476B969A5BB4FAFB82C302F7EE2AFEE651A4483` |
+| `KageMux_v1.3.1.zip` | `40.10 MB` | `EBC9D28CAB2BB0CEBC1BB5398796A8B1FDAABB622902D5B4C25D8FEF28A285A7` |
+| `KageMux.exe` | `33.81 MB` | `C9E581ADE04702139A085F3A6606DD76ACE96E0F0A7EA6F13CC5D8F23448882B` |
 | `karasu.exe` | 7.00 MB | `723384A520E471A66623A7398688A9A4E193B024E0CAB06DAB8568175765C8C9` |
 
 ### PowerShell Verification Commands
 
 ```powershell
-Get-FileHash .\KageMux_v1.3.0.zip -Algorithm SHA256
+Get-FileHash .\KageMux_v1.3.1.zip -Algorithm SHA256
 Get-FileHash .\KageMux.exe -Algorithm SHA256
 Get-FileHash .\karasu.exe -Algorithm SHA256
 ```

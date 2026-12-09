@@ -4,6 +4,12 @@ This document records the architectural progression of KageMux. From its beginni
 
 ***
 
+### KageMux v1.3.1 (The Guided Armory & ShadowSight UX Patch)
+This update streamlines first-time dependency setup inside The Armory, improves ShadowSight Pre-Flight discoverability and persistence, and adds targeted security hardening across tool discovery and Pre-Flight scanning.
+* **Guided Armory Dependency Onboarding:** Added live `Found` and `Missing` status badges beside `mkvmerge.exe`, `mkvextract.exe`, and `ffmpeg.exe` inside The Armory, paired with official **Get MKVToolNix** and **Get FFmpeg** download buttons, a **Copy WinGet Command** clipboard helper, and a one-click non-destructive **Auto-Detect** scan across Windows `PATH` and standard install folders that fills missing paths without replacing valid ones.
+* **ShadowSight Pre-Flight UX & Persistence:** Updated the main routing checkbox to `Enable ShadowSight Intercept (Pre-Flight Queue & Track Overrides)` for clearer discoverability, saved the checkbox preference across app launches, and clarified the primary confirmation button inside ShadowSight to **Confirm & Start**.
+* **v1.3.1 Discovery & Pre-Flight Hardening:** Added pure in-memory local-drive and NTFS Alternate Data Stream checks rejecting mixed-slash UNC and Windows device paths before any disk or network call, symlink target inspection blocking remote UNC and current-working-directory escapes while preserving local WinGet links, zero-subprocess Armory onboarding restricted to allowlisted HTTPS download hosts, and a 30-second timeout, safe UTF-8 decoding, and strict track ID validation on the Pre-Flight telemetry scan.
+
 ### KageMux v1.3.0 (The Audio Rules, Pre-Flight & Audit Trail Update)
 This milestone introduces customizable audio and subtitle filtering, bitrate-aware audio scoring, an editable Pre-Flight filename queue inside ShadowSight Intercept, instant pre-run folder scans, and automatic archival batch reports alongside a full v1.3.0 security hardening pass.
 * **Audio Priority Builder & Bitrate-Aware Scoring:** Replaced the fixed audio language dropdown with an **Audio & Subtitle Rules** window featuring a drag-and-drop (and Move Up/Down) language fallback chain that automatically migrates older settings. Upgraded audio track selection so higher-bitrate tracks win codec and channel ties before falling back to duration, while capping starved low-bitrate lossy 5.1+ surround tracks below 192 kbps to stereo-equivalent scoring.

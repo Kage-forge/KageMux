@@ -1,6 +1,6 @@
 # ⚡ KageMux
 
-[![Version](https://img.shields.io/badge/Version-v1.3.0-blue.svg)](https://github.com/Kage-forge/KageMux/releases/latest)
+[![Version](https://img.shields.io/badge/Version-v1.3.1-blue.svg)](https://github.com/Kage-forge/KageMux/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](#how-to-install-windows)
 [![Python](https://img.shields.io/badge/Built_With-Python-3776AB.svg)](#)
 [![PyQt6](https://img.shields.io/badge/UI-PyQt6-41CD52.svg)](#)
@@ -21,7 +21,7 @@ It prepares MKV folders for media servers like Plex and Jellyfin or encoding too
 * **🛡️ Omni-Linguist Subtitle Matrix (Smart Subtitle Picker):** Ranks English and untagged subtitles by format (`ASS`/`SSA`, `SRT`, `PGS`) and source (fansub, streaming, disc). Sets the top full track as default and flags Signs & Songs and SDH tracks clearly.
 * **🎚️ Audio Priority Builder (Custom Audio Order & Bitrate Selection):** Drag and drop languages to set your preferred audio fallback order. When two tracks tie in score, higher bitrate audio wins automatically.
 * **🧹 Purge Unwanted Subtitles (Optional Subtitle Cleanup):** Remove extra subtitle languages while keeping the languages you choose. If no tracks match your list, KageMux keeps all original subtitles automatically.
-* **👁️ ShadowSight Intercept (Pre-Run Review Window):** Pauses after scanning the first MKV so you can fix wrong audio language tags across 12 languages. Lets you lock a specific subtitle track as default before the batch runs.
+* **👁️ ShadowSight Intercept (Pre-Run Review Window):** Turn on `Enable ShadowSight Intercept (Pre-Flight Queue & Track Overrides)` to review tracks and filenames before starting. KageMux remembers this checkbox between launches. Fix wrong audio tags across 12 languages, lock a default subtitle, and click **Confirm & Start**.
 * **📋 Pre-Flight Verification Queue (Editable Output Names):** Opens inside ShadowSight so you can review and edit projected output filenames before processing starts.
 * **🔍 Instant Pre-Run Scan (`[SCAN]`):** When you pick a folder or toggle `Include Subfolders`, KageMux counts matching MKV files immediately.
 * **📄 Archival Audit Trail (`ShadowForge_Report_*.txt`):** Saves an automatic batch report inside `KageMuxed` with output filenames, track counts, warnings, and final checksums.
@@ -32,7 +32,7 @@ It prepares MKV folders for media servers like Plex and Jellyfin or encoding too
 * **📁 Include Subfolders (Optional Deep Folder Scan):** Keeps subfolder scanning off by default so nested Extras or OP+ED folders stay untouched. When you want to process nested folders at once, turn this option on.
 * **⏱️ TimeWeaver (Variable Frame Rate Sync):** Extracts original VFR timestamps from source MKVs and applies them to newly encoded videos to fix lip-sync.
 * **🔄 The Karasu Protocol (Verified Background Updates):** Checks GitHub Releases cleanly and verifies each update with a SHA-256 fingerprint before installing. Swaps `KageMux.exe` cleanly in place so your Windows shortcuts never break.
-* **⚙️ The Armory (Tool Setup and Right-Click Menu):** Finds MKVToolNix and FFmpeg automatically or lets you select them manually. Adds an optional Windows folder right-click shortcut without administrator permission.
+* **⚙️ The Armory (Guided Tool Setup and Right-Click Menu):** Shows live `Found` or `Missing` badges for MKVToolNix and FFmpeg. Includes official **Get MKVToolNix** and **Get FFmpeg** download buttons plus a **Copy WinGet Command** helper. Click **Auto-Detect** to fill missing tools from Windows `PATH` and standard install folders without replacing working paths. Also adds an optional Windows folder right-click shortcut without administrator permission.
 
 ## Audio Scoring Hierarchy
 
@@ -55,7 +55,7 @@ KageMux runs on top of two free Windows utilities. Install them before using Kag
 ## How to Install (Windows)
 
 1. Open the [Releases](https://github.com/Kage-forge/KageMux/releases) page.
-2. Download **KageMux_v1.3.0.zip**.
+2. Download **KageMux_v1.3.1.zip**.
 3. Extract `KageMux.exe` and `karasu.exe` into the same folder on your drive.
 4. Keep both files together so verified updates work smoothly.
 5. Double-click `KageMux.exe` to start KageMux.
@@ -66,9 +66,11 @@ KageMux locks processing buttons at startup until it confirms your MKVToolNix an
 
 1. Launch `KageMux.exe` so it can scan common folders for MKVToolNix and FFmpeg.
 2. If KageMux finds every tool, the main buttons unlock automatically.
-3. If any tool is missing, click **Configure Armory**.
-4. Click **Locate** beside each missing tool to select `mkvmerge.exe`, `mkvextract.exe`, and `ffmpeg.exe`.
-5. Click **Save Configuration** to unlock the workspace.
+3. If any tool shows a `Missing` badge, click **Configure Armory**.
+4. Click **Get MKVToolNix**, **Get FFmpeg**, or **Copy WinGet Command** to install missing tools.
+5. After installing, click **Auto-Detect** to fill missing tool paths automatically without changing working ones.
+6. If needed, click **Locate** beside any missing tool to select the `.exe` file manually.
+7. Click **Save Configuration** once every tool shows `Found` to unlock the workspace.
 
 ## Windows SmartScreen Notice
 
