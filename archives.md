@@ -4,6 +4,12 @@ This document records the architectural progression of KageMux. From its beginni
 
 ***
 
+### KageMux v1.3.2 (Opus 5.1 Audio Fix & Complete Purge Logs)
+This patch refines surround audio scoring for efficient Opus 5.1 tracks, upgrades multi-track audio purge logging with clear channel, bitrate, and drop-reason details, and adds container metadata bounds and log sanitization hardening.
+* **Opus 5.1 Surround Scoring Fix:** Lowered the low-bitrate surround cutoff for Opus 5.1+ tracks to 128 kbps while keeping the 192 kbps threshold for other lossy codecs (such as AAC, AC-3, and E-AC-3). Efficient 128 to 191 kbps Opus 5.1 encodes now keep their full surround channel score instead of dropping to stereo scoring.
+* **Complete Multi-Track Audio Purge Logs:** Upgraded same-language audio evaluation so files with three or more tracks in the same language select the winning track first and log every purged track clearly. Each `[PURGED]` entry now displays the track's channel layout, bitrate (when available), and exact drop reason (`Starved surround`, `Lower codec/channel score`, `Lower bitrate`, or `Duplicate / Equal bitrate`).
+* **v1.3.2 Metadata Bounds & Log Sanitization Hardening:** Enforced strict numeric and length bounds on parsed track IDs, attachment IDs, audio channel counts, bitrates, durations, and track names from MKV container metadata, restricted normalized language tags to valid two-to-three-letter codes, and expanded terminal escape, control-character, and bidirectional-override stripping across Core Resonance console reports, batch audit logs, and track names.
+
 ### KageMux v1.3.1 (The Guided Armory & ShadowSight UX Patch)
 This update streamlines first-time dependency setup inside The Armory, improves ShadowSight Pre-Flight discoverability and persistence, and adds targeted security hardening across tool discovery and Pre-Flight scanning.
 * **Guided Armory Dependency Onboarding:** Added live `Found` and `Missing` status badges beside `mkvmerge.exe`, `mkvextract.exe`, and `ffmpeg.exe` inside The Armory, paired with official **Get MKVToolNix** and **Get FFmpeg** download buttons, a **Copy WinGet Command** clipboard helper, and a one-click non-destructive **Auto-Detect** scan across Windows `PATH` and standard install folders that fills missing paths without replacing valid ones.

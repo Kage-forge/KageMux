@@ -1,6 +1,6 @@
 # ⚡ KageMux
 
-[![Version](https://img.shields.io/badge/Version-v1.3.1-blue.svg)](https://github.com/Kage-forge/KageMux/releases/latest)
+[![Version](https://img.shields.io/badge/Version-v1.3.2-blue.svg)](https://github.com/Kage-forge/KageMux/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](#how-to-install-windows)
 [![Python](https://img.shields.io/badge/Built_With-Python-3776AB.svg)](#)
 [![PyQt6](https://img.shields.io/badge/UI-PyQt6-41CD52.svg)](#)
@@ -41,7 +41,7 @@ When an MKV holds multiple audio tracks for the same language, KageMux scores ea
 1. **Lossless and High-Res (300 points):** FLAC, TrueHD, DTS-HD MA, and Opus.
 2. **Surround Dolby (200 points):** AC-3, E-AC-3, and standard Dolby Digital.
 3. **Standard Audio (100 points):** AAC and AAC-LC.
-4. **Channel Bonus (+10 points per channel):** A healthy 5.1 track beats a 2.0 track with the same codec. Low-bitrate lossy surround audio drops to stereo scoring.
+4. **Channel Bonus (+10 points per channel):** A healthy 5.1 track beats a 2.0 track with the same codec. Low-bitrate lossy surround audio drops to stereo scoring (below 128 kbps for Opus, or below 192 kbps for other lossy codecs).
 5. **Bitrate Tie-Breaker:** If two tracks tie in score, KageMux keeps the higher-bitrate track.
 6. **Duration Tie-Breaker:** If two tracks still tie, KageMux keeps the longer track.
 
@@ -55,7 +55,7 @@ KageMux runs on top of two free Windows utilities. Install them before using Kag
 ## How to Install (Windows)
 
 1. Open the [Releases](https://github.com/Kage-forge/KageMux/releases) page.
-2. Download **KageMux_v1.3.1.zip**.
+2. Download **KageMux_v1.3.2.zip**.
 3. Extract `KageMux.exe` and `karasu.exe` into the same folder on your drive.
 4. Keep both files together so verified updates work smoothly.
 5. Double-click `KageMux.exe` to start KageMux.

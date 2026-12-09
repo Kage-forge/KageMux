@@ -1,13 +1,13 @@
 # Security Policy and Technical Architecture
 
-KageMux is distributed as a closed-source, standalone Windows binary pair (`KageMux.exe` and `karasu.exe`). This document describes the verified security boundaries, integrity controls, and vulnerability reporting process for KageMux `v1.3.1`.
+KageMux is distributed as a closed-source, standalone Windows binary pair (`KageMux.exe` and `karasu.exe`). This document describes the verified security boundaries, integrity controls, and vulnerability reporting process for KageMux `v1.3.2`.
 
 ## Supported Versions
 
 | Version | Supported |
 | :--- | :--- |
-| `v1.3.1` | Yes |
-| `< 1.3.1` | No |
+| `v1.3.2` | Yes |
+| `< 1.3.2` | No |
 
 ## Core Security Guarantees
 
@@ -25,7 +25,8 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
 
 3. **Subprocess Safety and Emergency Termination (Sever Forge):**
    - External tools (`mkvmerge.exe`, `mkvextract.exe`, `ffmpeg.exe`, and `karasu.exe`) are always executed via explicit argument lists (`shell=False`) with `stdin` detached (`DEVNULL`) and `CREATE_NO_WINDOW` set.
-   - Track IDs parsed from container metadata (including the ShadowSight Pre-Flight telemetry scan) are strictly validated as non-negative integers (rejecting booleans, negative values, and non-integer inputs) before tool execution or dialog rendering. The Pre-Flight `mkvmerge.exe -J` telemetry scan enforces a 30-second timeout and safe UTF-8 decoding with replacement (`errors="replace"`).
+   - Track IDs and attachment IDs parsed from container metadata (including the ShadowSight Pre-Flight telemetry scan) are strictly validated as bounded non-negative 32-bit signed integers (`0` to `2,147,483,647`, rejecting booleans, negative values, non-integers, and overflow values) before scoring, tool execution, or dialog rendering. The Pre-Flight `mkvmerge.exe -J` telemetry scan enforces a 30-second timeout, safe UTF-8 decoding with replacement (`errors="replace"`), and JSON object root validation.
+   - Parsed audio and subtitle metadata enforces strict numeric and string bounds: audio bitrate tags (`tag_bps`) reject non-finite numbers, strings longer than 64 characters, and values above `10^12` bps; audio channel counts are bounded to `1` through `64` (falling back safely to `2` when invalid); duration fields reject non-finite or negative values and oversized strings; codec identifiers and track names are length-capped before inspection; and ISO 639-2 language tags normalize strictly to two-to-three ASCII letters (defaulting invalid values to `und`).
    - Dependency lookup and Armory **Auto-Detect** perform pure in-memory local Windows drive-letter and NTFS Alternate Data Stream (`:`) checks before any disk or network call, rejecting mixed-slash UNC paths (`\\`, `//`, `\/`, `/\`), Windows device prefixes, relative paths, and control characters. During `PATH` and standard Windows install-folder discovery, symlink targets are inspected to block remote UNC paths, device prefixes, and current-working-directory escapes while preserving valid local WinGet links. Missing or explicit `null` configuration values coerce safely to empty strings, **Auto-Detect** only populates missing or invalid fields without overwriting valid paths, and processing actions stay disabled until valid local tools are configured.
    - Guided Armory dependency onboarding executes zero subprocesses: **Get MKVToolNix** and **Get FFmpeg** enforce an HTTPS host allowlist (`mkvtoolnix.download` and `www.gyan.dev`) before opening the user's browser, and **Copy WinGet Command** only copies static commands to the clipboard without running them.
    - Triggering **Sever Forge** (or closing the window during a batch) signals thread-safe cancellation, terminates active MKVToolNix or FFmpeg subprocesses, stops in-progress CRC32 hashing, prevents partial outputs from being committed, and deletes temporary workspaces.
@@ -36,7 +37,7 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
    - Outputs must pass non-empty file verification before being moved to their final destination. If bypassing the `KageMuxed` output folder would match a source or existing filename, KageMux automatically appends `_kagemux` and numeric suffixes (`_1`, `_2`, etc.) to prevent silent overwrites.
    - Folder scans (including instant pre-run `[SCAN]` checks, optional **Include Subfolders** traversal, nested MKV detection, TimeWeaver, and Nexus Assembler), output directories (`KageMuxed` and `Nexus_Assembled`), and batch audit report targets enforce full-ancestry symlink and Windows junction checks. Traversal never follows links, skips symlinks and Windows junctions on subdirectories and files, requires resolved targets to remain strictly inside the selected root folder, and refuses to create or write outputs or reports through symlink or junction paths.
    - Editable filenames in the ShadowSight Pre-Flight Verification Queue are strictly sanitized before execution. KageMux strips control characters, path separators, and invalid Windows characters, rejects drive prefixes, UNC paths, parent-directory traversal (`..`), Windows reserved device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1` to `COM9`, `LPT1` to `LPT9`), and leading option flags (`-`, `@`), enforces a 200-character filename cap, and falls back to the generated default filename when an edit is invalid.
-   - Batch audit reports (`ShadowForge_Report_YYYYMMDD_HHMMSS.txt`) strip terminal escape sequences, bidirectional override characters, newlines, and control characters from logged fields, check full-ancestry symlink and junction safety, skip linked targets, and open output files with exclusive creation so existing files are never overwritten.
+   - Batch audit reports (`ShadowForge_Report_YYYYMMDD_HHMMSS.txt`), Core Resonance console file reports (`Target` and `[PURGED]` entries), and normalized audio and subtitle track names pass through centralized text sanitization that strips ANSI CSI, OSC, 8-bit CSI (`0x9B`), and 2-byte ESC terminal escape sequences, C0/C1 control characters (`0x00`-`0x1F`, `0x7F`-`0x9F`), Unicode BOM, bidirectional override characters, and newlines/line separators, enforcing a 256-character cap on sanitized track names and a 120-character cap on purge reason labels. Audit reports also verify full-ancestry symlink and junction safety, skip linked targets, and open output files with exclusive creation so existing files are never overwritten.
    - During Phantom Reconstruct, embedded subtitle font attachments are always recovered and embedded `image/*` cover art attachments are recovered when **Keep Embedded Cover Art** is enabled. All recoverable attachments are filtered to non-negative integer IDs and recognized font or image MIME types/extensions, extracted via `mkvextract.exe` into the isolated temporary workspace under fixed internal filenames rather than untrusted metadata names, and reattached only after stripping control characters, path separators, invalid Windows filename characters, and leading CLI flag prefixes from attachment names and validating MIME types. Any failed or empty attachment extraction logs a warning and continues container repair safely without failing the batch, and **Sever Forge** cancels active extraction cleanly.
 
 5. **Zero Usage Tracking and Scoped Local State:**
@@ -49,18 +50,18 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
 
 Before running a downloaded release, verify its SHA-256 hash in PowerShell against the official checksums listed on the [GitHub Releases](https://github.com/Kage-forge/KageMux/releases) page.
 
-### Official `v1.3.1` Checksums
+### Official `v1.3.2` Checksums
 
 | File | Size | SHA-256 |
 | :--- | :--- | :--- |
-| `KageMux_v1.3.1.zip` | `40.10 MB` | `EBC9D28CAB2BB0CEBC1BB5398796A8B1FDAABB622902D5B4C25D8FEF28A285A7` |
-| `KageMux.exe` | `33.81 MB` | `C9E581ADE04702139A085F3A6606DD76ACE96E0F0A7EA6F13CC5D8F23448882B` |
-| `karasu.exe` | 7.00 MB | `723384A520E471A66623A7398688A9A4E193B024E0CAB06DAB8568175765C8C9` |
+| `KageMux_v1.3.2.zip` | `40.10 MB` | `6E0C82507BD1E4B53D562F8C269B075E0B65D36781918C086BF602DD7C3AB5D1` |
+| `KageMux.exe` | `33.82 MB` | `B9CE776B5A0B485BA5DB09330F61C5FAE7C6ABB7028B783AFD213F18685A2AAF` |
+| `karasu.exe` | `7.00 MB` | `723384A520E471A66623A7398688A9A4E193B024E0CAB06DAB8568175765C8C9` |
 
 ### PowerShell Verification Commands
 
 ```powershell
-Get-FileHash .\KageMux_v1.3.1.zip -Algorithm SHA256
+Get-FileHash .\KageMux_v1.3.2.zip -Algorithm SHA256
 Get-FileHash .\KageMux.exe -Algorithm SHA256
 Get-FileHash .\karasu.exe -Algorithm SHA256
 ```
