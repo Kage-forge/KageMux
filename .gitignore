@@ -22,6 +22,7 @@ tests/
 
 # Local runtime configs and temporary files
 kagemux_config.json
+ShadowForge_Report_*.txt
 .env
 .env.*
 *.tmp

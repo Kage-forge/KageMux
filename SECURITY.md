@@ -1,13 +1,13 @@
 # Security Policy and Technical Architecture
 
-KageMux is distributed as a closed-source, standalone Windows binary pair (`KageMux.exe` and `karasu.exe`). This document describes the verified security boundaries, integrity controls, and vulnerability reporting process for KageMux `v1.2.12`.
+KageMux is distributed as a closed-source, standalone Windows binary pair (`KageMux.exe` and `karasu.exe`). This document describes the verified security boundaries, integrity controls, and vulnerability reporting process for KageMux `v1.3.0`.
 
 ## Supported Versions
 
 | Version | Supported |
 | :--- | :--- |
-| `v1.2.12` | Yes |
-| `< 1.2.12` | No |
+| `v1.3.0` | Yes |
+| `< 1.3.0` | No |
 
 ## Core Security Guarantees
 
@@ -25,6 +25,7 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
 
 3. **Subprocess Safety and Emergency Termination (Sever Forge):**
    - External tools (`mkvmerge.exe`, `mkvextract.exe`, `ffmpeg.exe`, and `karasu.exe`) are always executed via explicit argument lists (`shell=False`) with `stdin` detached (`DEVNULL`) and `CREATE_NO_WINDOW` set.
+   - Track IDs parsed from container metadata are strictly validated as non-negative integers (rejecting booleans, negative values, and non-integer inputs) before tool execution.
    - Dependency lookup validates local-only absolute `.exe` paths, rejects network UNC paths (`\\` or `//`) and control characters, coerces missing or explicit `null` configuration values safely to empty strings, excludes the current working directory (`.`) when scanning the system `PATH` for `ffmpeg.exe`, and keeps processing actions disabled until valid local tools are configured.
    - Triggering **Sever Forge** (or closing the window during a batch) signals thread-safe cancellation, terminates active MKVToolNix or FFmpeg subprocesses, stops in-progress CRC32 hashing, prevents partial outputs from being committed, and deletes temporary workspaces.
 
@@ -32,31 +33,33 @@ KageMux is distributed as a closed-source, standalone Windows binary pair (`Kage
    - Source MKV files are never modified or overwritten in place.
    - Working files are written inside unique hidden temporary directories (`.kagemux_tmp_*`) that are skipped during recursive scans and cleaned up automatically on completion, error, or abort.
    - Outputs must pass non-empty file verification before being moved to their final destination. If bypassing the `KageMuxed` output folder would match a source or existing filename, KageMux automatically appends `_kagemux` and numeric suffixes (`_1`, `_2`, etc.) to prevent silent overwrites.
-   - Folder scans (including optional **Include Subfolders** traversal, nested MKV detection, TimeWeaver, and Nexus Assembler) enforce strict symlink and Windows junction containment. Traversal never follows links, skips symlinks and Windows junctions on both subdirectories and files, requires resolved targets to remain strictly inside the selected root folder, and refuses to create or write outputs through symlink or junction output directories (`KageMuxed` or `Nexus_Assembled`).
+   - Folder scans (including instant pre-run `[SCAN]` checks, optional **Include Subfolders** traversal, nested MKV detection, TimeWeaver, and Nexus Assembler), output directories (`KageMuxed` and `Nexus_Assembled`), and batch audit report targets enforce full-ancestry symlink and Windows junction checks. Traversal never follows links, skips symlinks and Windows junctions on subdirectories and files, requires resolved targets to remain strictly inside the selected root folder, and refuses to create or write outputs or reports through symlink or junction paths.
+   - Editable filenames in the ShadowSight Pre-Flight Verification Queue are strictly sanitized before execution. KageMux strips control characters, path separators, and invalid Windows characters, rejects drive prefixes, UNC paths, parent-directory traversal (`..`), Windows reserved device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1` to `COM9`, `LPT1` to `LPT9`), and leading option flags (`-`, `@`), enforces a 200-character filename cap, and falls back to the generated default filename when an edit is invalid.
+   - Batch audit reports (`ShadowForge_Report_YYYYMMDD_HHMMSS.txt`) strip terminal escape sequences, bidirectional override characters, newlines, and control characters from logged fields, check full-ancestry symlink and junction safety, skip linked targets, and open output files with exclusive creation so existing files are never overwritten.
    - During Phantom Reconstruct, embedded subtitle font attachments are always recovered and embedded `image/*` cover art attachments are recovered when **Keep Embedded Cover Art** is enabled. All recoverable attachments are filtered to non-negative integer IDs and recognized font or image MIME types/extensions, extracted via `mkvextract.exe` into the isolated temporary workspace under fixed internal filenames rather than untrusted metadata names, and reattached only after stripping control characters, path separators, invalid Windows filename characters, and leading CLI flag prefixes from attachment names and validating MIME types. Any failed or empty attachment extraction logs a warning and continues container repair safely without failing the batch, and **Sever Forge** cancels active extraction cleanly.
 
 5. **Zero Usage Tracking and Scoped Local State:**
    - KageMux collects zero usage data, analytics, crash telemetry, or media library metadata.
    - Outbound network traffic is limited to GitHub Release update checks/downloads and explicit user clicks on the Ko-fi support link or GitHub Releases link.
-   - Settings save atomically via temporary file replacement with disk sync and fall back to `%APPDATA%\KageMux` when the app runs from a read-only folder such as `Program Files`.
+   - Configuration files (`kagemux_config.json`) enforce bounded validation before use: files over 256 KB are skipped, language lists are capped at 128 scanned entries and normalized to recognized ISO 639-2 codes, boolean flags are strictly checked, and malformed or null tool paths are coerced safely to empty strings. Settings save atomically via temporary file replacement with disk sync and fall back to `%APPDATA%\KageMux` when the app runs from a read-only folder such as `Program Files`.
    - Optional Windows Context Menu integration writes only to the current-user registry hive (`HKEY_CURRENT_USER\Software\Classes\Directory\shell\KageMux`), requires no administrator privileges, and removes its entries when disabled.
 
 ## Verifying Release Integrity
 
 Before running a downloaded release, verify its SHA-256 hash in PowerShell against the official checksums listed on the [GitHub Releases](https://github.com/Kage-forge/KageMux/releases) page.
 
-### Official `v1.2.12` Checksums
+### Official `v1.3.0` Checksums
 
 | File | Size | SHA-256 |
 | :--- | :--- | :--- |
-| `KageMux_v1.2.12.zip` | 40.05 MB | `007B52851C100DE2D4980ABA9467DF3A1FEA739734FFF1905A49D40A41B65069` |
-| `KageMux.exe` | 33.72 MB | `DF18B1D553B09EAB8CC50392304311A8E22EC3F599BB1CDB71B504A480AD4FCA` |
+| `KageMux_v1.3.0.zip` | 40.09 MB | `C3055FA721C2E0D130D00833BE81C1F85EF2FF42A9575518FB8E44515B62A670` |
+| `KageMux.exe` | 33.79 MB | `E4B36ED517C58314EC0F86974476B969A5BB4FAFB82C302F7EE2AFEE651A4483` |
 | `karasu.exe` | 7.00 MB | `723384A520E471A66623A7398688A9A4E193B024E0CAB06DAB8568175765C8C9` |
 
 ### PowerShell Verification Commands
 
 ```powershell
-Get-FileHash .\KageMux_v1.2.12.zip -Algorithm SHA256
+Get-FileHash .\KageMux_v1.3.0.zip -Algorithm SHA256
 Get-FileHash .\KageMux.exe -Algorithm SHA256
 Get-FileHash .\karasu.exe -Algorithm SHA256
 ```
