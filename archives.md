@@ -4,6 +4,12 @@ This document records the architectural progression of KageMux. From its beginni
 
 ***
 
+### KageMux v1.3.3 (Primary Dialogue Priority & Commentary Protection)
+This hotfix ensures main show audio always wins over commentary and audio-description tracks in the same language, adds clear purge labels for dropped auxiliary tracks, and hardens commentary metadata checks.
+* **Primary Dialogue Priority Over Commentary:** Upgraded same-language audio selection so main dialogue tracks always beat commentary and visually-impaired audio-description tracks, even when a commentary track uses a higher-tier codec, more channels, or a higher bitrate. Commentary and audio-description tracks are detected automatically from MKV container flags as well as English and Japanese track names, while single-track files keep their only track safely.
+* **Clear Auxiliary Track Purge Logs:** Added a dedicated `Commentary / Auxiliary track` drop reason to `[PURGED]` audio log entries so users can see immediately why a commentary or audio-description stream was removed in favor of main dialogue.
+* **Bounded Auxiliary Metadata Validation:** Enforced strict dictionary and boolean flag validation alongside length-capped, linear-time track-name checks so malformed MKV container flags or oversized track titles cannot trigger false matches or slow down batch scans.
+
 ### KageMux v1.3.2 (Opus 5.1 Audio Fix & Complete Purge Logs)
 This patch refines surround audio scoring for efficient Opus 5.1 tracks, upgrades multi-track audio purge logging with clear channel, bitrate, and drop-reason details, and adds container metadata bounds and log sanitization hardening.
 * **Opus 5.1 Surround Scoring Fix:** Lowered the low-bitrate surround cutoff for Opus 5.1+ tracks to 128 kbps while keeping the 192 kbps threshold for other lossy codecs (such as AAC, AC-3, and E-AC-3). Efficient 128 to 191 kbps Opus 5.1 encodes now keep their full surround channel score instead of dropping to stereo scoring.
