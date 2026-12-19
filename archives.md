@@ -4,6 +4,13 @@ This document records the architectural progression of KageMux. From its beginni
 
 ***
 
+### KageMux v1.3.4 (Keep All Audio Tracks, ShadowSight Language Fix & Movie Year Filter)
+This update adds an opt-in Keep All Audio Tracks mode for multi-dub releases, adds Hindi and full source-language preservation in ShadowSight Intercept, expands the Shroud release-year filter to cover classic and modern movies (`1900` to `2099`), and strengthens input and output sanitization.
+* **Keep All Audio Tracks Toggle:** Added a new opt-in checkbox inside **Audio & Subtitle Rules** that disables same-language audio deduplication. Multi-dub releases (such as classic and remastered dubs or commentary tracks) keep every audio track with its original sanitized title while the Audio Fallback Priority list still picks one default track.
+* **ShadowSight Hindi & Source-Language Preservation:** Added Hindi to KageMux's built-in language list (now 13 languages) and updated ShadowSight Intercept so any valid 3-letter source language tag outside the built-in list stays preserved instead of resetting to `Unknown / Undefined`.
+* **Full Movie & Anime Release-Year Filter (`1900`-`2099`):** Expanded Shroud Designation Engine's year filter from `2023`-`2027` to `1900` through `2099`. Classic and modern movie years such as `1988` or `2001` are no longer mistaken for episode numbers or decimal suffixes. Example: `Akira 1988 [1080p].mkv` no longer picks `1988` as the episode number.
+* **v1.3.4 Input & Rendering Hardening:** Enforced strict 3-letter language-tag validation, stripped leading option flags with bounded sanitization on track titles and tool output logs, switched ShadowSight audio labels to plain-text rendering, enforced strict boolean checks for `Keep All Audio Tracks`, and capped source filename parsing at 1,024 characters.
+
 ### KageMux v1.3.3 (Primary Dialogue Priority & Commentary Protection)
 This hotfix ensures main show audio always wins over commentary and audio-description tracks in the same language, adds clear purge labels for dropped auxiliary tracks, and hardens commentary metadata checks.
 * **Primary Dialogue Priority Over Commentary:** Upgraded same-language audio selection so main dialogue tracks always beat commentary and visually-impaired audio-description tracks, even when a commentary track uses a higher-tier codec, more channels, or a higher bitrate. Commentary and audio-description tracks are detected automatically from MKV container flags as well as English and Japanese track names, while single-track files keep their only track safely.

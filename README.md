@@ -1,6 +1,6 @@
 # ⚡ KageMux
 
-[![Version](https://img.shields.io/badge/Version-v1.3.3-blue.svg)](https://github.com/Kage-forge/KageMux/releases/latest)
+[![Version](https://img.shields.io/badge/Version-v1.3.4-blue.svg)](https://github.com/Kage-forge/KageMux/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](#how-to-install-windows)
 [![Python](https://img.shields.io/badge/Built_With-Python-3776AB.svg)](#)
 [![PyQt6](https://img.shields.io/badge/UI-PyQt6-41CD52.svg)](#)
@@ -17,11 +17,11 @@ It prepares MKV folders for media servers like Plex and Jellyfin or encoding too
 
 * **⚡ ShadowForge Engine (Automated MKV Optimizer):** Cleans track metadata, keeps the best audio per language, and sets the right default audio and subtitle tracks.
 * **🛑 Sever Forge (Emergency Stop):** Halts any running batch immediately, stops active MKVToolNix or FFmpeg jobs, and deletes temporary files without saving partial videos.
-* **🏷️ Shroud Designation Engine (Batch File Renamer):** Extracts episode numbers and special tags (`OP`, `ED`, `OVA`, `OAD`, `ONA`, `Special`, `Movie`, `Film`, `Trailer`). Strips old CRC32 hashes, skips release years (`2023` to `2027`), and blocks cloud-unsafe characters. Pairs media type (`TV / Web`, `Blu-ray`, `DVD`, `SR DVD`) with resolution (`1080p` to `480p`). Example: `Show Name E01 [1080p].mkv` becomes `(Hi10)_Show_Name_-_01_(1080p)_(Group)_(A1B2C3D4).mkv`.
+* **🏷️ Shroud Designation Engine (Batch File Renamer):** Extracts episode numbers and special tags (`OP`, `ED`, `OVA`, `OAD`, `ONA`, `Special`, `Movie`, `Film`, `Trailer`). Strips old CRC32 hashes, skips release years (`1900` to `2099`), and blocks cloud-unsafe characters. Pairs media type (`TV / Web`, `Blu-ray`, `DVD`, `SR DVD`) with resolution (`1080p` to `480p`). Example: `Show Name E01 [1080p].mkv` becomes `(Hi10)_Show_Name_-_01_(1080p)_(Group)_(A1B2C3D4).mkv`.
 * **🛡️ Omni-Linguist Subtitle Matrix (Smart Subtitle Picker):** Ranks English and untagged subtitles by format (`ASS`/`SSA`, `SRT`, `PGS`) and source (fansub, streaming, disc). Sets the top full track as default and flags Signs & Songs and SDH tracks clearly.
-* **🎚️ Audio Priority Builder (Custom Audio Order & Bitrate Selection):** Drag and drop languages to set your preferred audio fallback order. When two tracks tie in score, higher bitrate audio wins automatically.
+* **🎚️ Audio Priority Builder (Custom Audio Order, Keep All Audio Tracks & Bitrate Selection):** Drag and drop languages in **Audio & Subtitle Rules** to set your preferred audio fallback order. When two tracks tie in score, higher bitrate audio wins automatically. Turn on `Keep All Audio Tracks` to keep every audio track in every language, such as extra dubs or commentary. KageMux still picks one default track from your priority order.
 * **🧹 Purge Unwanted Subtitles (Optional Subtitle Cleanup):** Remove extra subtitle languages while keeping the languages you choose. If no tracks match your list, KageMux keeps all original subtitles automatically.
-* **👁️ ShadowSight Intercept (Pre-Run Review Window):** Turn on `Enable ShadowSight Intercept (Pre-Flight Queue & Track Overrides)` to review tracks and filenames before starting. KageMux remembers this checkbox between launches. Fix wrong audio tags across 12 languages, lock a default subtitle, and click **Confirm & Start**.
+* **👁️ ShadowSight Intercept (Pre-Run Review Window):** Turn on `Enable ShadowSight Intercept (Pre-Flight Queue & Track Overrides)` to review tracks and filenames before starting. KageMux remembers this checkbox between launches. Fix wrong audio tags across 13 built-in languages, including Hindi. If a track uses another valid source language tag, KageMux keeps that tag intact. Lock a default subtitle and click **Confirm & Start**.
 * **📋 Pre-Flight Verification Queue (Editable Output Names):** Opens inside ShadowSight so you can review and edit projected output filenames before processing starts.
 * **🔍 Instant Pre-Run Scan (`[SCAN]`):** When you pick a folder or toggle `Include Subfolders`, KageMux counts matching MKV files immediately.
 * **📄 Archival Audit Trail (`ShadowForge_Report_*.txt`):** Saves an automatic batch report inside `KageMuxed` with output filenames, track counts, warnings, and final checksums.
@@ -36,7 +36,7 @@ It prepares MKV folders for media servers like Plex and Jellyfin or encoding too
 
 ## Audio Scoring Hierarchy
 
-When an MKV holds multiple audio tracks for the same language, KageMux scores each track and keeps the winner.
+When an MKV holds multiple audio tracks for the same language, KageMux scores each track and keeps the winner. If you turn on `Keep All Audio Tracks`, KageMux keeps every audio track. It still uses these rules to pick one default track.
 
 1. **Primary Dialogue First:** Main episode audio always beats commentary and audio-description tracks in the same language. This rule holds even when commentary has a higher codec score or bitrate.
 2. **Lossless and High-Res (300 points):** FLAC, TrueHD, DTS-HD MA, and Opus.
@@ -56,7 +56,7 @@ KageMux runs on top of two free Windows utilities. Install them before using Kag
 ## How to Install (Windows)
 
 1. Open the [Releases](https://github.com/Kage-forge/KageMux/releases) page.
-2. Download **KageMux_v1.3.3.zip**.
+2. Download **KageMux_v1.3.4.zip**.
 3. Extract `KageMux.exe` and `karasu.exe` into the same folder on your drive.
 4. Keep both files together so verified updates work smoothly.
 5. Double-click `KageMux.exe` to start KageMux.
