@@ -4,6 +4,12 @@ This document records the architectural progression of KageMux. From its beginni
 
 ***
 
+### KageMux v1.3.5 (Shroud Decimal Episode & Filename Safety Fix)
+This patch stops video resolution, bit-depth, frame-rate, and audio channel numbers from bleeding into Shroud decimal episode names, fixes dot-separated special and movie numbering, and hardens output filename and TimeWeaver folder checks.
+* **No More Resolution or Technical Tag Bleed:** Updated Shroud Designation Engine so trailing tags such as `576p`, `1080p`, `10-bit`, `24fps`, `4k`, `6ch`, or `5.1` are ignored while genuine decimal episodes and three-to-four-digit episode numbers stay intact. Examples: `Trigun.1998.S01E04.576p.DVD.mkv` extracts `04` (not `04.576`), and `Show.S01E04.5.mkv` still extracts `04.5`.
+* **Cleaner Dot-Separated Specials & Movies:** Fixed `OVA`, `OAD`, `ONA`, `Special`, `Movie`, `Film`, and promo (`PV`, `Trailer`, `CM`) parsing when filenames use dots as separators before technical tags. Examples: `Show.Movie.01.576p.DVD.mkv` extracts `Movie_01`, and `Show.OVA.10-bit.mkv` extracts `OVA` instead of `OVA_10`.
+* **Hardened Output Filenames & TimeWeaver Checks:** Expanded automatic filename formatting and Pre-Flight override cleaning to strip hidden control, bidirectional display override, and path-separator characters while stripping trailing CRC32 tags safely in constant tail time. TimeWeaver also checks that each synchronized file stays directly inside its expected output folder before saving.
+
 ### KageMux v1.3.4 (Keep All Audio Tracks, ShadowSight Language Fix & Movie Year Filter)
 This update adds an opt-in Keep All Audio Tracks mode for multi-dub releases, adds Hindi and full source-language preservation in ShadowSight Intercept, expands the Shroud release-year filter to cover classic and modern movies (`1900` to `2099`), and strengthens input and output sanitization.
 * **Keep All Audio Tracks Toggle:** Added a new opt-in checkbox inside **Audio & Subtitle Rules** that disables same-language audio deduplication. Multi-dub releases (such as classic and remastered dubs or commentary tracks) keep every audio track with its original sanitized title while the Audio Fallback Priority list still picks one default track.
